@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Chauhan — Rehab & Movement Coach, Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14150F;
+    --bg-2: #1B1C14;
+    --chalk: #EDEAE0;
+    --chalk-dim: #A9A99C;
+    --iron: #B8451F;
+    --teal: #3E7C72;
+    --line: #33342A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--chalk);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:56px 20px 80px;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(184,69,31,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(62,124,114,0.10), transparent 40%),
+      var(--bg);
+  }
+  .page{ width:100%; max-width:440px; }
+
+  /* ---- Header / Goniometer signature ---- */
+  .header{ text-align:center; margin-bottom:40px; }
+  .gonio-wrap{
+    width:120px; height:120px; margin:0 auto 18px;
+    position:relative;
+  }
+  .gonio-wrap svg{ width:100%; height:100%; display:block; }
+  .gonio-arc{ stroke:var(--line); stroke-width:2; fill:none; }
+  .gonio-tick{ stroke:var(--chalk-dim); stroke-width:1.5; }
+  .gonio-needle{
+    stroke:var(--iron); stroke-width:3; stroke-linecap:round;
+    transform-origin: 60px 60px;
+    animation: sweep 3.5s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes sweep{
+    0%   { transform: rotate(-58deg); }
+    50%  { transform: rotate(58deg); }
+    100% { transform: rotate(-58deg); }
+  }
+  .gonio-pivot{ fill:var(--chalk); }
+  .gonio-label{
+    position:absolute; bottom:-4px; left:0; right:0; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    color:var(--teal);
+  }
+
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:30px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--chalk);
+  }
+  .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    color:var(--chalk-dim);
+    margin-top:8px;
+    text-transform:uppercase;
+  }
+  .bio{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--chalk-dim);
+    margin-top:16px;
+    padding:0 8px;
+  }
+  .bio strong{ color:var(--chalk); font-weight:600; }
+
+  /* ---- Diagnose section ---- */
+  .diagnose{
+    margin-top:36px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 20px;
+  }
+  .diagnose-title{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--chalk);
+    margin-bottom:10px;
+  }
+  .diagnose-intro{
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--chalk-dim);
+    margin-bottom:18px;
+  }
+  .diagnose-steps{ display:flex; flex-direction:column; gap:14px; }
+  .step{ display:flex; gap:12px; align-items:flex-start; }
+  .step-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--iron);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:2px 7px;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+  .step-title{ font-size:14px; font-weight:600; color:var(--chalk); }
+  .step-text{ font-size:13px; line-height:1.5; color:var(--chalk-dim); margin-top:3px; }
+  .diagnose-rule{
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--teal);
+  }
+
+  /* ---- Links ---- */
+  .links{ margin-top:36px; display:flex; flex-direction:column; gap:12px; }
+
+  .link{
+    display:flex; align-items:center; gap:14px;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 18px;
+    text-decoration:none;
+    color:var(--chalk);
+    position:relative;
+    overflow:hidden;
+    transition: border-color .2s ease, transform .15s ease, background .2s ease;
+  }
+  .link:hover{
+    border-color: var(--iron);
+    transform: translateX(2px);
+    background:#20211781;
+  }
+  .link:before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:var(--iron);
+    transform:scaleY(0);
+    transform-origin:bottom;
+    transition:transform .25s ease;
+  }
+  .link:hover:before{ transform:scaleY(1); }
+  .link.primary{ border-color:var(--iron); background:#241A15; }
+  .link.primary:before{ transform:scaleY(1); background:var(--teal); }
+  .link.primary:hover:before{ background:var(--iron); }
+
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--chalk-dim);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:4px 7px;
+    letter-spacing:0.04em;
+    flex-shrink:0;
+    min-width:44px;
+    text-align:center;
+  }
+  .link-text{ flex:1; }
+  .link-title{ font-weight:600; font-size:15px; }
+  .link-sub{ font-size:12px; color:var(--chalk-dim); margin-top:2px; }
+  .arrow{ color:var(--chalk-dim); font-size:16px; flex-shrink:0; }
+
+  /* ---- Footer ---- */
+  .footer{
+    margin-top:44px;
+    text-align:center;
+  }
+  .footer-line{
+    height:1px;
+    background:var(--line);
+    margin-bottom:18px;
+  }
+  .footer-text{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--chalk-dim);
+    text-transform:uppercase;
+  }
+  .footer-text span{ color:var(--iron); }
+
+  @media (prefers-reduced-motion: reduce){
+    .gonio-needle{ animation:none; transform:rotate(20deg); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="gonio-wrap">
+      <svg viewBox="0 0 120 120">
+        <path class="gonio-arc" d="M 18 90 A 55 55 0 0 1 102 90"/>
+        <line class="gonio-tick" x1="60" y1="8" x2="60" y2="16"/>
+        <line class="gonio-tick" x1="20" y1="55" x2="27" y2="59"/>
+        <line class="gonio-tick" x1="100" y1="55" x2="93" y2="59"/>
+        <line class="gonio-needle" x1="60" y1="60" x2="60" y2="14"/>
+        <circle class="gonio-pivot" cx="60" cy="60" r="4"/>
+      </svg>
+      <div class="gonio-label">RANGE OF MOTION</div>
+    </div>
+
+    <h1>Rahul Chauhan</h1>
+    <div class="role">Rehab & Movement Coach — Dubai</div>
+    <p class="bio">
+      I work with four types of people: those who want to get <strong>mobile, flexible, and pain-free</strong>;
+      those <strong>rebuilding after an injury</strong> and trying to get back to normal life;
+      those <strong>learning CrossFit</strong> who need a solid movement foundation before they load up;
+      and those chasing <strong>body recomposition</strong> who are tired of generic cut/bulk advice that ignores how their body actually moves.
+    </p>
+  </div>
+
+  <div class="diagnose">
+    <div class="diagnose-title">How I Diagnose</div>
+    <p class="diagnose-intro">Most trainers ask "what's your goal" and hand you a template. I start by finding out what's actually broken.</p>
+    <div class="diagnose-steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div>
+          <div class="step-title">Movement screen first</div>
+          <div class="step-text">I watch you squat, hinge, reach overhead, rotate. Where you compensate tells me more than anything you'll tell me verbally.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div>
+          <div class="step-title">History over symptoms</div>
+          <div class="step-text">Injury, surgery, sport background, what hurts and when. Pain location is rarely the actual problem — it's usually the joint above or below that isn't doing its job.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div>
+          <div class="step-title">Load tolerance, not just mobility</div>
+          <div class="step-text">Can you control the range you have under fatigue? A lot of "mobility issues" are actually stability issues wearing a mobility costume.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <div>
+          <div class="step-title">Match the finding to the goal</div>
+          <div class="step-text">Same screen, different plan — depends on whether you're chasing pain-free movement, return-to-sport, CrossFit readiness, or recomp. The diagnosis changes what I load, not whether I load.</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagnose-rule">No program before the screen. That's the whole rule.</div>
+  </div>
+
+  <div class="links">
+
+    <a href="https://wa.me/971566439823" class="link">
+      <span class="link-text">
+        <div class="link-title">Book a Trial Session</div>
+        <div class="link-sub">WhatsApp — +971 56 643 9823</div>
+      </span>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-text">Dubai, UAE <span>·</span> Certified &amp; Coaching Since 2020</div>
+  </div>
+
+</div>
+</body>
+</html>
